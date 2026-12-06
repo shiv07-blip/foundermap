@@ -417,6 +417,36 @@ export function EmailsScreen() {
                 </div>
               )}
 
+              {/* Week-1 Proof-of-Work Micro-Pitch (Proofr Differentiator) */}
+              {currentDraft &&
+                currentDraft.proofOfWorkPitch &&
+                currentDraft.proofOfWorkPitch.length > 0 && (
+                  <div className="rounded-xl border border-stone-200 bg-stone-50/80 p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-stone-700">
+                        Week-1 Proof-of-Work Micro-Pitch
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const psLine = `\n\nP.S. Happy to share a quick Week-1 proof-of-work idea: ${currentDraft.proofOfWorkPitch[0] ?? ""}`;
+                          if (!currentDraft.body.includes("P.S. Happy to share")) {
+                            handleDraftChange("body", `${currentDraft.body.trimEnd()}${psLine}`);
+                          }
+                        }}
+                        className="rounded-md bg-slate-900 px-2 py-1 text-[10px] font-semibold text-white hover:bg-slate-800"
+                      >
+                        + Append as P.S.
+                      </button>
+                    </div>
+                    <ul className="mt-1.5 space-y-1 text-[11px] text-stone-600">
+                      {currentDraft.proofOfWorkPitch.slice(0, 2).map((idea) => (
+                        <li key={idea}>• {idea}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
               {/* Resume attachment badge (Mapped style) */}
               {profile.resumeFileName && (
                 <div className="inline-flex w-fit items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">

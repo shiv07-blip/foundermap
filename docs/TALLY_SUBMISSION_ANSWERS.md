@@ -20,12 +20,12 @@ I filtered for high-velocity, engineering-led Indian startups where a Founding F
 
 ### 2. How would you find founder emails, and how would you check them? What would it cost per 1,000 founders?
 
-I designed and implemented a **4-stage frugal verification waterfall** (the live DNS/MX verifier and interactive $/1k calculator are built into FounderMap's **Email Engine** tab):
+I built and benchmarked a **4-stage open-source discovery & verification pipeline** (live inside FounderMap's **Email Engine** tab, plus `npx tsx scripts/benchmark-verification.ts` run on 15 real Indian startups):
 
-1. **Free Public Discovery ($0):** Check public GitHub commit emails (for OSS founders), official `/about`, `/press`, and personal sites (~15–20% resolved at $0).
-2. **Stage-Weighted Pattern Permutations ($0 — live in app):** Generate ranked guesses (`first@domain`, `first.last@domain`, `f@domain`, `firstlast@domain`) weighted by startup stage (`first@domain` dominates Seed/Series A Indian startups).
-3. **Live DNS MX, SPF & DMARC Resolution ($0 — live in app):** Resolve real MX records via Node `dns/promises` to eliminate dead domains, identify the mail host (Google Workspace / M365 / Zoho), and score catch-all risk.
-4. **Open-Source SMTP + Targeted Catch-All Waterfall:** Run self-hosted open-source SMTP `RCPT TO` probing (e.g., Reacher on a clean-IP VPS) to resolve non-catch-all domains (~35–40% more at ~$0), and send *only* the remaining ambiguous/catch-all ~450/1,000 candidates to low-cost bulk/catch-all APIs (e.g., MillionVerifier + BounceBan on top targets).
+1. **Public Website Signals ($0 — live in app):** Probes `/.well-known/security.txt`, `/`, and `/contact` for exposed `@domain` format hints. *Empirical finding:* only **2/15 (13.3%)** Indian startups expose any `@domain` email publicly.
+2. **GitHub Public Org Events ($0 — live in app):** Checks public push events of OSS startup orgs (Hasura, Composio, Hoppscotch, Chatwoot, SigNoz, Portkey, Keploy) for `@domain` commit metadata. *Empirical finding:* **0/15** exposed corporate emails (maintainers use `noreply`).
+3. **Stage-Weighted Pattern Permutations + Live DNS MX/SPF/DMARC ($0 — live in app):** Ranks `first@domain`, `first.last@domain`, `f@domain`, `firstlast@domain` and resolves live MX/SPF/DMARC. *Empirical finding:* **15/15 (100%)** MX active (`13/15` Google Workspace, `1/15` M365, `1/15` Proofpoint/Mimecast; `15/15` DMARC, `14/15` SPF).
+4. **Raw SMTP `RCPT TO` + Catch-All Probe → Targeted Waterfall (live in app):** Attempts non-intrusive TCP port-25 `RCPT TO` with a random catch-all probe (never sends `DATA`). *Empirical finding:* **15/15** hit `port_25_blocked` from residential/cloud networks — proving why production verification requires a clean-IP VPS running open-source **Reacher** + routing only the ~450/1,000 catch-all/enterprise domains to low-cost bulk APIs (MillionVerifier + BounceBan).
 
 **Cost per 1,000 founders:**
 - **100% Open-Source Self-Hosted:** **~$1.20 / 1k** (~68% deliverable, ~6.5% bounce due to Google/M365 catch-all domains)

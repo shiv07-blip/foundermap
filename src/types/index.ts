@@ -137,6 +137,7 @@ export interface EmailDraft {
   generatorMode: GeneratorMode;
   modelName: string;
   groundingFacts: string[];
+  proofOfWorkPitch: string[];
   wordCount: number;
   createdAt: string;
   updatedAt: string;
@@ -173,6 +174,33 @@ export interface EmailCandidate {
   recommended: boolean;
 }
 
+export type SmtpProbeStatus =
+  | "mailbox_accepted"
+  | "catch_all_domain"
+  | "mailbox_rejected"
+  | "port_25_blocked"
+  | "smtp_greylisted"
+  | "skipped";
+
+export interface SmtpProbeResult {
+  status: SmtpProbeStatus;
+  testedEmail: string;
+  mxHost?: string;
+  responseSummary: string;
+}
+
+export interface WebsiteSignalResult {
+  checkedUrls: string[];
+  publicEmailsFound: string[];
+  inferredDomainPattern: EmailPatternHint | null;
+}
+
+export interface GitHubSignalResult {
+  orgChecked: string | null;
+  publicDomainEmailsFound: string[];
+  note: string;
+}
+
 export interface EmailVerificationReport {
   founderId: string;
   domain: string;
@@ -184,6 +212,10 @@ export interface EmailVerificationReport {
   hasDmarc: boolean;
   catchAllRisk: "low" | "medium" | "high";
   verificationStatus: "mx_verified" | "no_mx" | "dns_error";
+  websiteSignals: WebsiteSignalResult;
+  githubSignals: GitHubSignalResult;
+  smtpProbe: SmtpProbeResult;
+  overallConfidence: "high" | "medium" | "low";
   checkedAt: string;
   smtpNote: string;
 }

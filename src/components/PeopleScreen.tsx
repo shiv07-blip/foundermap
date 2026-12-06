@@ -105,24 +105,24 @@ export function PeopleScreen() {
 
   return (
     <div className="space-y-5">
-      {/* Header matching Mapped's "People · X ranked for you" */}
+      {/* Editorial header matching Mapped's "People · X ranked for you" */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <div className="flex items-baseline gap-3">
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-              People
+          <span className="editorial-kicker">02 / Discovery · Hybrid Open-Source Ranking</span>
+          <div className="mt-1.5 flex flex-wrap items-baseline gap-3">
+            <h1 className="editorial-h1">
+              Indian founders, <em className="italic text-brand-700">ranked for you</em>
             </h1>
-            <span className="text-sm font-medium text-slate-500">
+            <span className="font-mono text-xs font-medium text-stone-500">
               <strong className="font-semibold text-slate-900 tabular-nums">
                 {filteredMatches.length}
               </strong>{" "}
-              Indian startup founders ranked for {profile.fullName.split(" ")[0]}
+              for {profile.fullName.split(" ")[0]}
             </span>
           </div>
-          <p className="mt-1 text-sm text-slate-600">
-            Ranked by hybrid open-source scoring: shared alma mater, city, stack, sector fit, and
-            TF-IDF semantic affinity. Click any row for full founder profile &amp; live DNS/MX email
-            check.
+          <p className="mt-1.5 max-w-3xl text-sm text-stone-600">
+            Ranked by shared alma mater, city, stack, sector fit, and TF-IDF semantic affinity.
+            Click any row for founder background &amp; live 4-stage email discovery.
           </p>
         </div>
 

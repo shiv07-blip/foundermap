@@ -183,6 +183,26 @@ async function tryGenerateWithOllama(
   }
 }
 
+function buildProofOfWorkPitch(profile: UserProfile, match: RankedMatch): string[] {
+  const { founder } = match;
+  const sharedStack = founder.techStack.filter((t) =>
+    profile.skills.some((s) => s.toLowerCase() === t.toLowerCase())
+  );
+  const stackStr =
+    sharedStack.length > 0
+      ? sharedStack.slice(0, 3).join("/")
+      : profile.skills.slice(0, 3).join("/");
+  const topProject = profile.projects[0];
+
+  return [
+    `Ship a focused Week-1 prototype or PR aligned with ${founder.startupName}'s ${founder.hiringFocus[0]?.toLowerCase() ?? "product engineering"} roadmap using ${stackStr}.`,
+    `Run a 48-hour UX & latency teardown on ${founder.domain} onboarding flows and share 3 concrete, code-ready improvements before any formal interview.`,
+    topProject
+      ? `Bring hands-on lessons from building ${topProject.name} directly into ${founder.startupName}'s ${founder.sector} workflow.`
+      : `Own end-to-end delivery across frontend, APIs, and observability so the core team ships faster without hand-holding.`,
+  ];
+}
+
 export async function generatePersonalizedEmail(params: {
   profile: UserProfile;
   match: RankedMatch;
@@ -194,6 +214,7 @@ export async function generatePersonalizedEmail(params: {
   const requestedModel = params.ollamaModel ?? process.env.OLLAMA_MODEL ?? "llama3.2";
 
   const grounded = buildGroundedEmail(profile, match, angle);
+  const proofOfWorkPitch = buildProofOfWorkPitch(profile, match);
   let subject = grounded.subject;
   let body = grounded.body;
   let generatorMode: EmailDraft["generatorMode"] = "grounded_nlg";
@@ -219,6 +240,7 @@ export async function generatePersonalizedEmail(params: {
     generatorMode,
     modelName,
     groundingFacts: grounded.groundingFacts,
+    proofOfWorkPitch,
     wordCount: countWords(body),
     createdAt: now,
     updatedAt: now,

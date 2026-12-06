@@ -11,10 +11,10 @@ const config: Config = {
     extend: {
       colors: {
         surface: {
-          canvas: "#f3f5f8",
+          canvas: "#f5f4f0",
           card: "#ffffff",
-          subtle: "#f8fafc",
-          border: "#e2e8f0",
+          subtle: "#faf9f7",
+          border: "#e5e3dc",
         },
         brand: {
           50: "#eef4ff",
@@ -35,6 +35,13 @@ const config: Config = {
           "Segoe UI",
           "Roboto",
           "sans-serif",
+        ],
+        serif: [
+          "var(--font-serif)",
+          "Instrument Serif",
+          "Georgia",
+          "Cambria",
+          "serif",
         ],
         mono: [
           "var(--font-mono)",

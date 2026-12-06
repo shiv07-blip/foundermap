@@ -138,6 +138,7 @@ describe("Grounded Cold Email Generator", () => {
       expect(draft.wordCount).toBeGreaterThanOrEqual(60);
       expect(draft.wordCount).toBeLessThanOrEqual(185);
       expect(draft.groundingFacts.length).toBeGreaterThan(0);
+      expect(draft.proofOfWorkPitch.length).toBeGreaterThanOrEqual(3);
       expect(draft.body).toContain(topMatch.founder.startupName);
     }
   });

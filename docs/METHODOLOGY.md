@@ -55,12 +55,16 @@ At early-stage Indian startups, founder emails overwhelmingly follow predictable
 2. **Stage 2 — Pattern Permutation & Prior Ranking ($0, implemented live in FounderMap):**
    - Generate candidate addresses (`first@domain`, `first.last@domain`, `f@domain`, `firstlast@domain`) weighted by startup stage and team size (`src/lib/email-finder/verifier.ts`).
 3. **Stage 3 — Live DNS / MX / SPF / DMARC Verification ($0, implemented live in FounderMap):**
-   - Run real `dns.resolveMx()` and `dns.resolveTxt()` lookups on the company domain to confirm active mail exchangers, identify the mail provider (*Google Workspace, Microsoft 365, Zoho Mail, Proton, Custom*), and estimate catch-all risk.
+   - Run real `dns.resolveMx()` and `dns.resolveTxt()` lookups on the company domain to confirm active mail exchangers, identify the mail provider (*Google Workspace, Microsoft 365, Zoho Mail, Proofpoint/Mimecast, Custom*), and estimate catch-all risk.
    - Domains with no MX records are eliminated immediately before spending a cent.
-4. **Stage 4 — Hybrid SMTP Probe + Targeted Catch-All Verification:**
-   - **Self-hosted open-source SMTP check** (e.g., open-source Rust verifier **Reacher** running on a clean-IP VPS with proper rDNS/HELO): performs SMTP handshake up to `RCPT TO` (never sends `DATA`) to confirm mailbox existence on non-catch-all domains (~35–40% additional coverage at near-$0 marginal cost).
-   - **Selective Bulk API Waterfall only for Catch-All / Ambiguous Domains (~40–45% of Indian startups on Google Workspace / M365):** Only the unresolved ~450/1,000 candidates are sent to low-cost bulk verification (e.g., MillionVerifier at ~$0.0037/email + targeted catch-all verification like BounceBan on top-ranked targets).
-   - *Note on safety:* In the live demo app, direct port-25 SMTP probing is intentionally disabled so serverless/residential IPs never send unsolicited RCPT probes.
+4. **Stage 4 — Non-Intrusive Raw SMTP `RCPT TO` + Catch-All Probe & Targeted Waterfall (implemented live in `probeSmtpMailbox`):**
+   - Opens a raw TCP socket to port 25 on the resolved MX host (`EHLO` → `MAIL FROM` → `RCPT TO` on a random nonexistent address to detect catch-all → `RCPT TO` on candidate → `QUIT`, never sending `DATA`).
+   - **Empirical 15-Startup Live Benchmark (`npx tsx scripts/benchmark-verification.ts`, saved in `src/data/verification-benchmark.json`):**
+     - **15 / 15 (100%)** resolved active DNS MX records (`14/15` SPF configured, `15/15` DMARC configured).
+     - **Mail host reality across Indian startups:** `13/15` (86.7%) run **Google Workspace**, `1/15` (6.7%) **Microsoft 365** (Neysa), and `1/15` (6.7%) **Proofpoint/Mimecast Enterprise Gateway** (Portkey).
+     - **Public website / `security.txt` / `/contact` discovery:** Only **2 / 15 (13.3%)** exposed any `@domain` email publicly (Composio, SigNoz) — empirically proving why plain web scraping cannot solve founder email discovery.
+     - **Public GitHub org push events:** **0 / 15** exposed corporate `@domain` addresses in recent public pushes (modern maintainers default to GitHub `noreply` or personal emails).
+     - **Raw Port-25 SMTP probe:** **15 / 15** returned `port_25_blocked` from residential/cloud networks — empirically demonstrating why production verification *must* run either on a clean-IP VPS with port 25 unblocked (e.g., open-source Rust verifier **Reacher** with rDNS) *and* route catch-all / Google Workspace / Proofpoint domains (~450/1,000) to a targeted low-cost bulk/catch-all verifier (MillionVerifier + BounceBan).
 
 ### Cost per 1,000 Founders
 

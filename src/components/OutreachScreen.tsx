@@ -73,10 +73,11 @@ export function OutreachScreen() {
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-            Outreach Tracker
+          <span className="editorial-kicker">04 / Pipeline · Outreach CRM</span>
+          <h1 className="editorial-h1 mt-1.5">
+            Outreach <em className="italic text-brand-700">tracker</em>
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-stone-600">
             Track every founder you&apos;ve drafted, test-sent, followed up with, or scheduled a
             call with.
           </p>

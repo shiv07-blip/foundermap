@@ -207,19 +207,19 @@ export function BackgroundScreen() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      {/* Mapped-style clean hero header */}
+      {/* Editorial Mapped-inspired header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-            <Sparkles className="h-3.5 w-3.5" />
-            Step 1 of 5 · Mapped-inspired onboarding
+          <span className="editorial-kicker">
+            <Sparkles className="h-3.5 w-3.5 text-brand-600" />
+            01 / Onboarding · Zero-Key Extraction
           </span>
-          <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-            Add your background
+          <h1 className="editorial-h1 mt-2">
+            Add your <em className="italic text-brand-700">background</em>
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Upload your CV and answer a few quick prompts. FounderMap extracts verified facts to
-            rank Indian startup founders and draft honest cold emails—with zero hallucinations.
+          <p className="mt-1.5 max-w-2xl text-sm text-stone-600">
+            Upload your CV and answer two quick prompts. FounderMap extracts verified facts to rank
+            Indian startup founders and draft honest cold emails—with zero hallucinations.
           </p>
         </div>
 

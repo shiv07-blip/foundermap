@@ -260,15 +260,40 @@ export function FounderProfileDrawer({ match, onClose }: FounderProfileDrawerPro
                     {verification.hasMx ? "MX Verified" : "MX Unresolved"}
                   </span>
                   <span className="rounded-full bg-white px-2.5 py-0.5 font-medium text-slate-700 ring-1 ring-slate-200">
-                    Provider: {verification.mailProvider}
+                    {verification.mailProvider}
                   </span>
                   <span className="rounded-full bg-white px-2.5 py-0.5 font-medium text-slate-700 ring-1 ring-slate-200">
                     SPF: {verification.hasSpf ? "Yes" : "No"} · DMARC:{" "}
                     {verification.hasDmarc ? "Yes" : "No"}
                   </span>
-                  <span className="rounded-full bg-white px-2.5 py-0.5 font-medium text-slate-700 ring-1 ring-slate-200">
-                    Catch-all risk: {verification.catchAllRisk}
+                  <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-slate-700 ring-1 ring-slate-200">
+                    SMTP: {verification.smtpProbe.status.replace(/_/g, " ")}
                   </span>
+                </div>
+
+                {/* Live Public Signals */}
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="rounded-lg bg-white p-2.5 text-[11px] ring-1 ring-slate-200/80">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                      Website Public Signals
+                    </p>
+                    {verification.websiteSignals.publicEmailsFound.length > 0 ? (
+                      <p className="mt-1 font-mono text-slate-800">
+                        {verification.websiteSignals.publicEmailsFound.slice(0, 3).join(", ")}
+                      </p>
+                    ) : (
+                      <p className="mt-1 text-slate-500">
+                        Checked {verification.websiteSignals.checkedUrls.length} public page(s); no
+                        plain-text personal email exposed.
+                      </p>
+                    )}
+                  </div>
+                  <div className="rounded-lg bg-white p-2.5 text-[11px] ring-1 ring-slate-200/80">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                      GitHub Public Org Check
+                    </p>
+                    <p className="mt-1 text-slate-600">{verification.githubSignals.note}</p>
+                  </div>
                 </div>
 
                 <div className="space-y-1.5">
